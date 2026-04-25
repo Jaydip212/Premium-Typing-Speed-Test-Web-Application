@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeFlow — Premium Typing Speed Test</title>
+  <meta name="description" content="Test and improve your typing speed with TypeFlow — a premium, offline-ready typing speed test with real-time analytics, leaderboard, and virtual keyboard." />
+  <meta name="keywords" content="typing speed test, WPM, typing practice, online typing test, monkeytype alternative" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⌨</span>
+      <span class="brand-name">TypeFlow</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="historyBtn" title="View History">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+        History
+      </button>
+      <button class="nav-btn" id="leaderboardBtn" title="Leaderboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        Leaderboard
+      </button>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN APP ===== -->
+  <main class="main-container" id="mainContainer">
+
+    <!-- Hero Header -->
+    <div class="hero-header" id="heroSection">
+      <h1 class="hero-title">Master Your <span class="gradient-text">Typing Speed</span></h1>
+      <p class="hero-subtitle">Real-time analytics · Virtual keyboard · Leaderboard · Fully offline</p>
+    </div>
+
+    <!-- Settings Bar -->
+    <div class="settings-bar" id="settingsBar">
+      <!-- Difficulty -->
+      <div class="setting-group">
+        <label class="setting-label">Difficulty</label>
+        <div class="pill-group" id="difficultyGroup">
+          <button class="pill active" data-value="easy" id="diffEasy">Easy</button>
+          <button class="pill" data-value="medium" id="diffMedium">Medium</button>
+          <button class="pill" data-value="hard" id="diffHard">Hard</button>
+        </div>
+      </div>
+      <!-- Timer -->
+      <div class="setting-group">
+        <label class="setting-label">Duration</label>
+        <div class="pill-group" id="timerGroup">
+          <button class="pill" data-value="30" id="timer30">30s</button>
+          <button class="pill active" data-value="60" id="timer60">60s</button>
+          <button class="pill" data-value="120" id="timer120">120s</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Test Card -->
+    <div class="test-card" id="testCard">
+
+      <!-- Progress bar -->
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="live-stats" id="liveStats">
+        <div class="stat-item">
+          <div class="stat-value" id="statWpm">0</div>
+          <div class="stat-label">WPM</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-value" id="statAccuracy">100%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item timer-display">
+          <div class="stat-value" id="statTimer">60</div>
+          <div class="stat-label">Seconds</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-value" id="statErrors">0</div>
+          <div class="stat-label">Errors</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-value" id="statChars">0</div>
+          <div class="stat-label">Chars</div>
+        </div>
+      </div>
+
+      <!-- Text Display -->
+      <div class="text-display-wrapper">
+        <div class="text-display" id="textDisplay"></div>
+        <div class="test-overlay" id="testOverlay">
+          <div class="overlay-content">
+            <div class="overlay-icon">⌨️</div>
+            <p>Start typing to begin the test</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-wrapper">
+        <textarea
+          id="typingInput"
+          class="typing-input"
+          placeholder="Start typing here..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          rows="1"
+        ></textarea>
+        <div class="input-glow"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-row">
+        <button class="btn btn-primary" id="restartBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Restart
+        </button>
+        <div class="personal-best" id="personalBest">
+          🏆 Best: <span id="pbValue">—</span> WPM
+        </div>
+      </div>
+    </div>
+
+    <!-- Virtual Keyboard -->
+    <div class="keyboard-section" id="keyboardSection">
+      <div class="section-header">
+        <h2 class="section-title">Virtual Keyboard</h2>
+        <button class="toggle-kb-btn" id="toggleKbBtn">Hide</button>
+      </div>
+      <div class="keyboard-wrapper" id="keyboardWrapper">
+        <div class="keyboard" id="virtualKeyboard"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Result Modal -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal result-modal">
+      <div class="modal-header">
+        <div class="result-icon" id="resultIcon">🎉</div>
+        <h2 class="modal-title">Test Complete!</h2>
+        <p class="modal-subtitle" id="resultMotivation">Great job! Keep practicing.</p>
+      </div>
+      <div class="result-stats">
+        <div class="result-stat">
+          <div class="result-stat-value" id="rWpm">0</div>
+          <div class="result-stat-label">WPM</div>
+        </div>
+        <div class="result-stat highlight">
+          <div class="result-stat-value" id="rAccuracy">0%</div>
+          <div class="result-stat-label">Accuracy</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value" id="rErrors">0</div>
+          <div class="result-stat-label">Errors</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value" id="rChars">0</div>
+          <div class="result-stat-label">Characters</div>
+        </div>
+      </div>
+      <div class="pb-banner" id="pbBanner" style="display:none;">
+        <span>🏆 New Personal Best!</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+        <button class="btn btn-outline" id="viewLeaderboardBtn">Leaderboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div class="modal-backdrop" id="leaderboardModal">
+    <div class="modal leaderboard-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">🏆 Leaderboard</h2>
+        <p class="modal-subtitle">Top 10 Scores (Local)</p>
+      </div>
+      <div class="leaderboard-table-wrapper">
+        <table class="leaderboard-table" id="leaderboardTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>WPM</th>
+              <th>Accuracy</th>
+              <th>Difficulty</th>
+              <th>Duration</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+        <div class="empty-state" id="leaderboardEmpty" style="display:none;">
+          <p>No scores yet. Complete a test to get started!</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline danger" id="clearLeaderboardBtn">Clear All</button>
+        <button class="btn btn-primary" id="closeLeaderboardBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal history-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">📜 Test History</h2>
+        <p class="modal-subtitle">Your recent typing sessions</p>
+      </div>
+      <div class="history-filters">
+        <select class="filter-select" id="filterDifficulty">
+          <option value="all">All Difficulties</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <select class="filter-select" id="filterDuration">
+          <option value="all">All Durations</option>
+          <option value="30">30s</option>
+          <option value="60">60s</option>
+          <option value="120">120s</option>
+        </select>
+      </div>
+      <div class="history-table-wrapper">
+        <table class="history-table" id="historyTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>WPM</th>
+              <th>Accuracy</th>
+              <th>Errors</th>
+              <th>Difficulty</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        <div class="empty-state" id="historyEmpty" style="display:none;">
+          <p>No history yet. Complete a test to start tracking!</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline danger" id="clearHistoryBtn">Clear History</button>
+        <button class="btn btn-primary" id="closeHistoryBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/texts.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/wpm.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
